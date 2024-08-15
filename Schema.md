@@ -70,7 +70,7 @@ Sometimes, entities have to be described directly (i.e. without any particular a
 
 This table links entities and attributes, or in other words, assigns/relates them to each other. Entities can have multiple attributes, and an attribute can be linked to multiple entities. Or it can be 1:1.
 
-For example, an email address used only by Taylor, `taylor@gmail.com`, would be 1:1. But an email address like `taylorandtravis@gmail.com` could be a joint email account shared by both Taylor and Travis -- two entities -- so there would be two entries in this table for the same attribute. And of course, you can have multiple attributes for an entity: their birth date, email address, phone number, Instagram username, Twitter handle, Strava athlete ID, favorite color, etc.
+For example, an email address used only by Taylor, `taylor@gmail.com`, would be 1:1. But an email address like `taylorandtravis@gmail.com` could be a joint email account shared by both Taylor and Travis -- two entities -- so there would be two entries in this table for the same attribute. This makes it possible to attribute items to multiple entities. And of course, you can have multiple attributes for an entity: their birth date, email address, phone number, Instagram username, Twitter handle, Strava athlete ID, favorite color, etc.
 
 ## classifications
 
