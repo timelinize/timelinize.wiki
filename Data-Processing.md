@@ -2,7 +2,7 @@ Data imports are processed like a [pipeline involving 3 phases](https://github.c
 
 The data source is given a channel on which to send **graphs**. Graphs are data structures that contain items or entities, relationships, or checkpoints to make imports resumable.
 
-The processor spins up a number of worker goroutines that read from this channel and fill up the shared **batch** up to a certain size (number of items). The batching helps reduce the number of DB transactions. Once the batch is full, the goroutine that filled it starts the pipeline on the batch. This processing occupies the goroutine while the other workers continue to fill up the next batches and run their own pipelines.
+The processor spins up a number of worker goroutines (currently just 1, since the bottleneck is the DB) that read from this channel and fill up the shared **batch** up to a certain size (number of items). The batching helps reduce the number of DB transactions. Once the batch is full, the goroutine that filled it starts the pipeline on the batch. This processing occupies the goroutine while the other workers continue to fill up the next batches and run their own pipelines.
 
 The 3 phases of the pipeline are:
 
