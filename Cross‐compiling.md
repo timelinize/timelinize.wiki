@@ -4,7 +4,7 @@ Cross-compilation is not possible, as far as I know, from every platform to ever
 
 Make sure [`zig`](https://github.com/ziglang/zig/wiki/Install-Zig-from-a-Package-Manager) is installed. This makes cross-compiling C/C++ a breeze.
 
-You will also need to make sure the necessary [dev dependencies](https://github.com/timelinize/timelinize/wiki/Develop#requirements) are installed.
+You will also need to make sure the necessary [dev dependencies](https://github.com/timelinize/timelinize/wiki/Develop#dependencies) are installed.
 
 To strip symbol tables and other debugging info, add `-ldflags "-s -w"` to these `go build` commands for a smaller binary.
 
