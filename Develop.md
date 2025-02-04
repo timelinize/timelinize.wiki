@@ -46,7 +46,7 @@ $ brew install libvips
 
 ## [ffmpeg](https://www.ffmpeg.org/)
 
-For processing videos.
+For processing videos. **This is not required if you are only compiling. It is strictly a runtime dependency.**
 
 ```bash
 $ sudo apt install ffmpeg
@@ -77,7 +77,7 @@ $ sudo pacman -S libheif
 
 ## [uv](https://docs.astral.sh/uv/)
 
-For semantic search.
+For semantic search. **This is not required if you are only compiling. It is strictly a runtime dependency.**
 
 Follow the very simple [install instructions on the `uv` documentation](https://docs.astral.sh/uv/getting-started/installation).
 
