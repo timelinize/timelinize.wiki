@@ -6,7 +6,7 @@ First, clone the repository:
 $ git clone https://github.com/timelinize/timelinize.git
 ```
 
-# Requirements
+# Dependencies
 
 Make sure the necessary **dev dependencies** are installed:
 
