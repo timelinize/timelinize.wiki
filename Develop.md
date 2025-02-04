@@ -8,8 +8,7 @@ $ git clone https://github.com/timelinize/timelinize.git
 
 # Dependencies
 
-Make sure the necessary **dev dependencies** are installed:
-
+Make sure the necessary dependencies are installed:
 
 ## [Go](https://go.dev/dl/)
 
@@ -28,6 +27,7 @@ source ~/.bashrc
 
 NOTE: Unless you're on Arch, do NOT use the distro-provided Go packages; they are often too old to be compatible.
 
+
 ## [libvips](https://www.libvips.org/)
 
 For generating thumbnails and preview images.
@@ -44,21 +44,6 @@ $ sudo pacman -S libvips
 $ brew install libvips
 ```
 
-## [ffmpeg](https://www.ffmpeg.org/)
-
-For processing videos. **This is not required if you are only compiling. It is strictly a runtime dependency.**
-
-```bash
-$ sudo apt install ffmpeg
-```
-```bash
-$ sudo pacman -S ffmpeg
-```
-```bash
-$ brew install ffmpeg
-```
-
-Or, you can use [webinstall.dev](https://webinstall.dev/ffmpeg/) for easy installation regardless of platform.
 
 ## [libheif](https://github.com/strukturag/libheif)
 
@@ -75,12 +60,6 @@ Arch:
 $ sudo pacman -S libheif
 ```
 
-## [uv](https://docs.astral.sh/uv/)
-
-For semantic search. **This is not required if you are only compiling. It is strictly a runtime dependency.**
-
-Follow the very simple [install instructions on the `uv` documentation](https://docs.astral.sh/uv/getting-started/installation).
-
 ## [libsqlite3](https://www.sqlite.org/)
 
 On some bare-bones distros, it may be necessary to install sqlite3 explicitly:
@@ -88,6 +67,34 @@ On some bare-bones distros, it may be necessary to install sqlite3 explicitly:
 ```bash
 $ sudo apt install libsqlite3-dev
 ```
+
+---
+
+**The following dependencies are not required to compile; they are strictly runtime dependencies:**
+
+## [ffmpeg](https://www.ffmpeg.org/)
+
+For processing videos.
+
+```bash
+$ sudo apt install ffmpeg
+```
+```bash
+$ sudo pacman -S ffmpeg
+```
+```bash
+$ brew install ffmpeg
+```
+
+Or, you can use [webinstall.dev](https://webinstall.dev/ffmpeg/) for easy installation regardless of platform.
+
+
+## [uv](https://docs.astral.sh/uv/)
+
+For semantic search.
+
+Follow the very simple [install instructions on the `uv` documentation](https://docs.astral.sh/uv/getting-started/installation).
+
 
 # Compile
 
