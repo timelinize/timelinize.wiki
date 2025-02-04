@@ -161,7 +161,7 @@ sudo mv "$BIN_DIR/timelinize" "$FINAL_BINARY"
 sudo chmod +x "$FINAL_BINARY"
 
 echo "[+] Installation complete! Verifying..."
-timelinize --help
+timelinize help
 
 echo "Timelinize is successfully installed!"
 ```
