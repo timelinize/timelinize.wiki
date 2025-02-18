@@ -6,7 +6,7 @@ The processor spins up a number of worker goroutines (currently just 1, since th
 
 The 3 phases of the pipeline are:
 
-## Phase 1
+# Phase 1
 
 This phase inserts the items into the database and prepares data files for writing. It opens an exclusive DB transaction where the following occurs.
 
@@ -24,11 +24,11 @@ Entities and relationships are also inserted (or updated).
 
 Note that we have not actually stored the item content yet unless it is a small text item.
 
-## Phase 2
+# Phase 2
 
 The batch then proceeds to phase 2, where any data files are downloaded. This phase receives a handle for each output file created in phase 1 and performs the I/O work to download or write the data into the file. While streaming, the file hash is being computed. No database transactions happen in this phase. This frees up the database to remain available while potentially slow downloads occur.
 
-## Phase 3
+# Phase 3
 
 In phase 3, we obtain a lock on the database and go over the batch again; this time we have the complete item with its data file, so we can now check for duplicates one more time. We query the database for any other item that has the same content hash, and if another one exists, we carefully clean up the duplicate we just created.
 
