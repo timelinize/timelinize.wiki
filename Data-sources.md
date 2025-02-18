@@ -4,7 +4,7 @@ Currently, Timelinize supports **file importers**, which are "pull-mode" data so
 
 To implement your own file importer data source, follow these instructions:
 
-## Boilerplate
+# Boilerplate
 
 Choose a name for your data source. This is a universally-unique, lowercased string that identifies the data source across the application. For example, `lowercasedname` or `googlephotos`.
 
@@ -62,15 +62,15 @@ func (fi *FileImporter) FileImport(ctx context.Context, dirEntry timeline.DirEnt
 
 Note that you will be implementing the [`timeline.FileImporter`](https://pkg.go.dev/github.com/timelinize/timelinize@v0.0.6/timeline#FileImporter) interface.
 
-## Import data source package
+# Import data source package
 
 To register your data source with the application and make it available for use, make sure to add an underscore import to [main.go](https://github.com/timelinize/timelinize/blob/932831db47166e704c979c541b904f7ea083ae79/main.go#L25). This runs the package's `init()` which s
 
-## Icon
+# Icon
 
 Icons should be SVG format if possible, since they look best in all sizes. Place it in the `datasources/_images` folder and be sure to reference it in your DataSource struct that you register.
 
-## The `Recognize()` method
+# The `Recognize()` method
 
 _Recognizing_ is the process of determining whether your data source supports (or "recognizes") a given filepath. This is crucial so that the UI can show your data source as part of an import plan when relevant files/folders are selected by the user.
 
@@ -94,7 +94,7 @@ Typically, `Recognize()` implements any combination of 3 algorithms:
 
 Whenever you return a non-zero Confidence value, there is a chance you will see that DirEntry passed to your `FileImport()` method.
 
-## The `FileImport()` method
+# The `FileImport()` method
 
 This is where the bulk of the work is done.
 
