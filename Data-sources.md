@@ -4,4 +4,90 @@ Currently, Timelinize supports **file importers**, which are "pull-mode" data so
 
 To implement your own file importer data source, follow these instructions:
 
-(TODO)
+## Boilerplate
+
+Choose a name for your data source. This is a universally-unique, lowercased string that identifies the data source across the application. For example, `lowercasedname` or `googlephotos`.
+
+Create a folder/package in the `datasources` directory named the same as your data source.
+
+Inside it, create a file, usually the same name with a `.go` extension, with this code, and customize accordingly:
+
+```go
+package lowercasednamne
+
+func init() {
+	err := timeline.RegisterDataSource(timeline.DataSource{
+		Name:            "lowercasedname",
+		Title:           "Human-readable Name",
+		Icon:            "lowercasedname.svg", // place in the _images directory
+		Description:     "A description for benefit of the human",
+		NewOptions:      func() any { return new(Options) }, // remove if your data source has no settings
+		NewFileImporter: func() timeline.FileImporter { return new(FileImporter) },
+	})
+	if err != nil {
+		timeline.Log.Fatal("registering data source", zap.Error(err))
+	}
+}
+
+// Options configures the data source. Remove this if there are no settings to configure.
+type Options struct {
+	// fill out this struct for any settings; all fields should be
+	// exported and use JSON struct tags since they will be wired
+	// up with the UI; example:
+	OwnerEntityID int64 `json:"owner_entity_id"`
+}
+
+// FileImporter implements the timeline.FileImporter interface.
+// You can store any state in this struct that you need, but
+// note that the instance used for recognizing is different
+// from the one used for importing.
+type FileImporter struct{}
+
+// Recognize returns whether the file is supported.
+func (FileImporter) Recognize(ctx context.Context, dirEntry timeline.DirEntry, params timeline.RecognizeParams) (timeline.Recognition, error) {
+	return timeline.Recognition{}, errors.New("TODO: not implemented")
+}
+
+// FileImport imports data from a file.
+func (fi *FileImporter) FileImport(ctx context.Context, dirEntry timeline.DirEntry, params timeline.ImportParams) error {
+	// import the data from the file indicated by the DirEntry
+	// according to the ImportParams (see the godocs for both).
+
+	// to get the options for your data source, you can do something like this:
+	// dsOpt := params.DataSourceOptions.(*Options)
+
+	return errors.New("TODO: not implemented")
+}
+```
+
+Note that you will be implementing the [`timeline.FileImporter`](https://pkg.go.dev/github.com/timelinize/timelinize@v0.0.6/timeline#FileImporter) interface.
+
+## Import data source package
+
+To register your data source with the application and make it available for use, make sure to add an underscore import to [main.go](https://github.com/timelinize/timelinize/blob/932831db47166e704c979c541b904f7ea083ae79/main.go#L25). This runs the package's `init()` which s
+
+## Icon
+
+Icons should be SVG format if possible, since they look best in all sizes. Place it in the `datasources/_images` folder and be sure to reference it in your DataSource struct that you register.
+
+## Writing the `Recognize()` method
+
+_Recognizing_ is the process of determining whether your data source supports (or "recognizes") a given filepath. This is crucial so that the UI can show your data source as part of an import plan when relevant files/folders are selected by the user.
+
+What happens is the user chooses a file path to have the import planner decide what to import and how to import it. The user may enable recursion, which walks a directory tree and optionally even traverses into archive files. For each file or directory that is visited during the walk, its filepath is passed into the Recognize method of every registered data source. That is the `DirEntry` argument.
+
+Your `Recognize()` method simply needs to return whether your data source can import that file or folder. You'll return a [`timeline.Recognition`](https://pkg.go.dev/github.com/timelinize/timelinize@v0.0.6/timeline#Recognition) value, which contains a confidence score and an optional threshold related to matching directories.
+
+The confidence score should be 1.0 if your data source is 100% certain you can import it, and 0 if it does not recognize the input at all. (In practice, most calls to this method return 0.)
+
+The directory threshold, call it `N`, tells the import planner, "If N% of the files in the current directory being walked match this data source, we actually recognize the entire folder." This is useful when your data source may be, for example, a single file, but it is common to have a folder comprised mostly of files of that type. In that case, it can be much simpler overall, and less overwhelming for users, to match the whole directory rather than every individual file. Consider, for instance, a "media" data source that imports photos and videos, and a folder that is a photo album with 1000 photos and videos in it. Instead of showing the user one thousand matches, we can show them just 1 match: the folder itself.
+
+The `Recognize()` method should never walk/iterate directory trees, because the import planner is already doing that. Hence, the directory threshold in the returned struct is a way to tell the import planner, after it completes its walk, when to assign the entire folder to the data source, rather than all its contents individually.
+
+Typically, `Recognize()` implements any combination of 3 algorithms:
+
+- **Filename match.** This is fast and easy (e.g. check the file extension), but can be less reliable. Still works most of the time.
+- **Content match.** Inspect file contents to ensure the data format actually matches what can be processed. It's conventional to only check a small part of the file (like a header, or the first few bytes or lines), to avoid slowing down the import planner.
+- **Directory structure match.** When the DirEntry represents a directory, this kind of match involves spot-checking a few files within for existence, and possibly certain contents, to see if the directory matches a known structure. Recognize must NOT walk (iterate) a directory, but spot-checking a couple/few files is fine.
+
+Note that opening files can be very expensive if within a `.tar` archive due to tar's lack of a file index. If one data source has a slow `Recognize()` function under any circumstances, ALL import planning will become slow.
