@@ -189,7 +189,7 @@ export PATH="/usr/local/zig:$PATH"  # Apply immediately
 rm zig-linux-x86_64-0.13.0.tar.xz  # Cleanup
 
 echo "[+] Installing uv package manager..."
-curl -fsSL https://astro-build.github.io/uv/install.sh | sh
+curl -fsSL https://astral.sh/uv/install.sh | sh
 echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
 export PATH="$HOME/.local/bin:$PATH"  # Apply immediately
 
