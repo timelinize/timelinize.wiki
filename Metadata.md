@@ -15,13 +15,14 @@ Key | Type | Description | Example
 ----|------|-------------|---------
 Velocity | `int` | Meters per second
 _Pin *_ | | Relating to a location 'pin' referenced in the item
-Pin latitude | float64 | The pin's latitude | 30.536731
-Pin longitude | float64 | The pin's longitude | -98.361905
-Pin foursquare id | string | The [Foursquare Venue ID](https://app.foursquare.com/v/covent-garden-market/4ba6419bf964a520b23f39e3) of the pin | 4ba6419bf964a520b23f39e3
+Pin latitude | `float64` | The pin's latitude | 30.536731
+Pin longitude | `float64` | The pin's longitude | -98.361905
+Pin foursquare id | `string` | The [Foursquare Venue ID](https://app.foursquare.com/v/covent-garden-market/4ba6419bf964a520b23f39e3) of the pin | 4ba6419bf964a520b23f39e3
 _Poll *_ | | Relating to a Multiple choice/Poll in the item
-Poll question | string | The question asked in the poll | What's your favourite cheese?
-Poll option _N_ | string | The <em>N</em><sup>th</sup> option of the poll (starting at 1) | Gouda
-Poll votes _N_ | int | The number of votes for the <em>N</em><sup>th</sup> option of the poll | 3
+Poll question | `string` | The question asked in the poll | What's your favourite cheese?
+Poll option _N_ | `string` | The <em>N</em><sup>th</sup> option of the poll (starting at 1) | Gouda
+Poll votes _N_ | `int` | The number of votes for the <em>N</em><sup>th</sup> option of the poll | 3
+Modified | `bool` (only `true`) |  Indicates that this item has been modified, potentially since it was replied to | `true`
 
 
 # Entities
