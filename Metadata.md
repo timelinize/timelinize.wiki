@@ -1,6 +1,6 @@
 Metadata may be stored with items, entities, and relationships between items/entities. It takes the form of a simple key-value store and is encoded as a JSON object in the database. This unstructured format is simple and highly flexible.
 
-Metadata keys+values should be represented consistently across data sources for those which provide equivalent metadata. This forms metadata conventions that the frontend UI can more or less depend on. These conventions are documented on this page. For example, any data source providing velocity information for an item should use the key "Velocity" with an integer value in meters per second.
+Metadata keys+values should be represented consistently across data sources for those which provide equivalent metadata. This forms metadata conventions that the frontend UI can more or less depend on. These conventions are documented on this page. For example, any data source providing velocity information for an item should use the key "Velocity" with an integer value in meters per second. Keys take a human-readable form with spaces and the first word being capitalized.
 
 The frontend can be programmed to use these metadata conventions in various contexts to provide a richer experience. For example, metadata is used to show where entities are in photos.
 
