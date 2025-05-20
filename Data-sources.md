@@ -6,20 +6,20 @@ To implement your own file importer data source, follow these instructions:
 
 # Boilerplate
 
-Choose a name for your data source. This is a universally-unique, lowercased string that identifies the data source across the application. For example, `lowercasedname` or `googlephotos`.
+Choose a name for your data source. This is a universally-unique, snake_cased string that identifies the data source across the application. For example, `facebook` or `google_photos`.
 
-Create a folder/package in the `datasources` directory named the same as your data source.
+Create a folder/package in the `datasources` directory named the same as your data source, but the Go package name should not have underscores.
 
 Inside it, create a file, usually the same name with a `.go` extension, with this code, and customize accordingly:
 
 ```go
-package lowercasednamne
+package exampledatasource
 
 func init() {
 	err := timeline.RegisterDataSource(timeline.DataSource{
-		Name:            "lowercasedname",
+		Name:            "example_data_source",
 		Title:           "Human-readable Name",
-		Icon:            "lowercasedname.svg", // place in the _images directory
+		Icon:            "example_data_source.svg", // place in the _images directory
 		Description:     "A description for benefit of the human",
 		NewOptions:      func() any { return new(Options) }, // remove if your data source has no settings
 		NewFileImporter: func() timeline.FileImporter { return new(FileImporter) },
