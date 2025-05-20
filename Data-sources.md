@@ -112,12 +112,4 @@ Some other rules to keep in mind when implementing `FileImport()`:
 
 It is a good idea to send a Checkpoint as often as feasible. Not every checkpoint will be saved, but the processor will decide when it is helpful to save them (for performance -- it's okay if a few seconds of work are repeated when the job is resumed, for example, since imports are idempotent).
 
-I recommend setting as much information on the `Item` and `Entity` structs as you can, including arbitrary metadata. It is best to use metadata keys used by other data sources for the same kind of metadata as much as possible. Some metadata keys are conventionally recognized by the application:
-
-(TODO: finish this)
-
-- Velocity (meters/second)
-- Heading (degrees)
-- Title
-- Description
-- Subject
+I recommend setting as much information on the `Item` and `Entity` structs as you can, including arbitrary metadata. It is best to use metadata keys used by other data sources for the same kind of metadata as much as possible. Some metadata keys are conventionally recognized by the application; see the [[Metadata]] page for more information.
