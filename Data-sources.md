@@ -60,7 +60,7 @@ func (fi *FileImporter) FileImport(ctx context.Context, dirEntry timeline.DirEnt
 }
 ```
 
-Note that you will be implementing the [`timeline.FileImporter`](https://pkg.go.dev/github.com/timelinize/timelinize@v0.0.6/timeline#FileImporter) interface.
+Note that you will be implementing the [`timeline.FileImporter`](https://pkg.go.dev/github.com/timelinize/timelinize/timeline#FileImporter) interface.
 
 # Import data source package
 
@@ -76,7 +76,7 @@ _Recognizing_ is the process of determining whether your data source supports (o
 
 What happens is the user chooses a file path to have the import planner decide what to import and how to import it. The user may enable recursion, which walks a directory tree and optionally even traverses into archive files. For each file or directory that is visited during the walk, its filepath is passed into the Recognize method of every registered data source. That is the `DirEntry` argument.
 
-Your `Recognize()` method simply needs to return whether your data source can import that file or folder. You'll return a [`timeline.Recognition`](https://pkg.go.dev/github.com/timelinize/timelinize@v0.0.6/timeline#Recognition) value, which contains a confidence score and an optional threshold related to matching directories.
+Your `Recognize()` method simply needs to return whether your data source can import that file or folder. You'll return a [`timeline.Recognition`](https://pkg.go.dev/github.com/timelinize/timelinize/timeline#Recognition) value, which contains a confidence score and an optional threshold related to matching directories.
 
 The confidence score should be 1.0 if your data source is 100% certain you can import it, and 0 if it does not recognize the input at all. (In practice, most calls to this method return 0.)
 
