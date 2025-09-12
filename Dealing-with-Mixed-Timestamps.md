@@ -183,4 +183,12 @@ You can mix both kinds of timestamps (local times and absolute times) in your da
 
 There is no substitute for knowing the local time zone for each timestamp. Guessing may be acceptable, and geolookups or referencing neighboring data can be good guesses for many applications. For everything else, I think you _have_ to decide what your time queries _really_ mean, and consider what the user intends/expects, or give them controls to choose.
 
-And if you do the unthinkable and mix the results with hybrid queries, 
+And if you do the unthinkable and mix the results with hybrid queries, ...
+
+# What Timelinize does
+
+Timelinize has these columns:
+
+- `timestamp` - The Unix epoch timestamp as milliseconds UTC. This is an absolute instance in time that is standardized and correct. This consisetency ensures compatibility with other systems and helps ensure proper ordering.
+- `time_offset` - Number of seconds east of UTC. This helps us recover the local wall time of the item. We almost always use this for display. As a special case, null means that we don't know the absolute time, and the `timestamp` column is to be interpeted as wall time. The UI and logic of our queries and code need to account for this possibility, as discussed above.
+- `time_offset_origin` - A character code that indicates why/how we inferred a time zone. If an item comes in with with only local or UTC time, we try to infer the local time zone using contextual information. For example, a `G` means we used geocoordinates to look up the time zone.
