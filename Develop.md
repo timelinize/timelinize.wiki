@@ -74,7 +74,7 @@ $ sudo apt install libsqlite3-dev
 
 ## [ffmpeg](https://www.ffmpeg.org/)
 
-For processing videos.
+For processing videos. Not needed for compilation; this is a runtime dependency.
 
 ```bash
 $ sudo apt install ffmpeg
@@ -91,7 +91,7 @@ Or, you can use [webinstall.dev](https://webinstall.dev/ffmpeg/) for easy instal
 
 ## [uv](https://docs.astral.sh/uv/)
 
-For semantic search.
+For semantic search. Not needed for compilation; this is a runtime dependency.
 
 Follow the very simple [install instructions on the `uv` documentation](https://docs.astral.sh/uv/getting-started/installation).
 
