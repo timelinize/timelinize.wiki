@@ -35,7 +35,7 @@ Regardless of the precision used, Unix epoch timestamps have numerous advantages
 - Compact integer type (8 bytes, as opposed to 20-30 bytes for string dates)
 - Numerically stable (signed 64-bit ints can store any virtually timestamp even in milliseconds, or until 2262 if nanoseconds)
 - Efficient date calculations/adjustments (adding and subtracting both durations and dates is simple integer arithmetic)
-- No need for string parsing ()
+- No need for string parsing (easy to index, fast lookups)
 - Universally supported (nearly every language/library/standard uses Unix epoch timestamps -- or can be easily adjusted for with a simple addition)
 
 We'll call this Unix timestamp column `timestamp`.
